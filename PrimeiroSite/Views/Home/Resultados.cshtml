@@ -1,0 +1,24 @@
+@model IEnumerable<PrimeiroSite.Models.Resposta>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="\lib\bootstrap\dist\css\bootstrap.css" >
+    <title>Resultado da enquete</title>
+</head>
+<body>
+<div class="container">
+<h1>Voce teria coragem de ir a marte?</h1>
+<h2>Respostas:</h2>
+
+@foreach(Resposta item in Model)
+{
+<div>
+<p>@item.Nome : @(item.Sim.Value ? "Sim" : "Não")</p>
+</div>
+}
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Voltar a pagina inicial?</a>
+</div>
+</body>
+</html>

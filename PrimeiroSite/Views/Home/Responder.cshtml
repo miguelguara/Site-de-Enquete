@@ -1,0 +1,42 @@
+@model PrimeiroSite.Models.Resposta
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="\lib\bootstrap\dist\css\bootstrap.css" >
+    <link rel="stylesheet" href="/css/estilos.css">
+    <title>Formulário</title>
+</head>
+<body>
+<div class="container">
+    <h1>Site de Enquete!</h1>
+    <h2>Você teria coragemde viajar até marte?</h2>
+    <h4>Preencha os campos e marque sua resposta:</h4>
+    <div asp-validation-summary="All"></div>
+    <form method="POST" asp-controller="Home" asp-action="Responder">
+    <div class="form-group">
+    <label for="txtNome">Seu nome:</label><br>
+    <input asp-for="Nome" class="form-control">
+    </div>
+
+    <div class="form-group">
+    <label for="txtEmail">Seu email:</label><br>
+    <input asp-for="Email" class="form-control">
+    </div>
+    <div>
+    Resposta:
+    <div class="form-group">
+    <input type="radio" id = "rdSim" asp-for="Sim" value="True">
+    <label for="rdSim" class="form-check-label">Sim</label>
+    </div>
+     <div class="form-group">
+    <input type="radio" id = "rdNao" asp-for="Sim" value="False">
+    <label for="rdNao" class="form-check-label">Não</label>
+    </div>
+    </div>
+     <input type="submit" value="Enviar resposta" class = "btn btn-primary"/>
+    </form>
+    </div>
+</body>
+</html>
